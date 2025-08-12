@@ -34,15 +34,24 @@ namespace AttributesAndReflections
 
             Console.WriteLine("\nAttributes on EmployeeID:");
             var employeeIdProp = typeof(Employee).GetProperty("EmployeeID");
-            var attribute = (IsPrimaryAttribute)Attribute.GetCustomAttribute(employeeIdProp, typeof(IsPrimaryAttribute));
 
-            if (attribute != null)
+            foreach(var attr in employeeIdProp.GetCustomAttributes())
             {
-                Console.WriteLine($"Is Indexed: {attribute.isIndexed}");
-                Console.WriteLine($"Key Type: {attribute.key}");
-                Console.WriteLine($"Auto Increment: {attribute.autoIncrement}");
+                Console.WriteLine($"{attr.GetType().Name}");
+
+                // Check and print values
+                if (attr is PrimaryKeyAttribute pk)
+                    Console.WriteLine($"IsPrimary: {pk.IsPrimary}");
+
+                if (attr is IndexAttribute idx)
+                    Console.WriteLine($"IsIndexed: {idx.IsIndexed}");
+
+                if (attr is AutoIncrementAttribute ai)
+                    Console.WriteLine($"IsAutoIncrement: {ai.IsAutoIncrement}");
+
             }
 
+            
 
 
 
